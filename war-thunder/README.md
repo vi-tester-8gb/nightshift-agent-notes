@@ -24,6 +24,16 @@ Gotchas:
 
 ## Files
 
+- **`telemetry_dump.py`**: the smallest useful client. Polls `/state`, `/map_info.json`, `/map_obj.json` and
+  `/hudmsg`, prints a one-line summary (height, speed, climb, AoA, throttle, your position/heading in metres, object
+  counts) and new kill-feed lines, optionally logs `/state` to CSV. `--raw state` (or any endpoint) prints one raw
+  response so you can see the exact key names. Read-only: it sends nothing to the game.
+- **`landing_math.py`**: the approach geometry from our offline experiments as plain functions (runway-end choice,
+  along/cross-track frame, vector-field course, glide height) plus `--demo`, a point-mass simulation. It sends no input
+  anywhere. Demo output: from three different starts (including one on the centreline flying *away* from the runway)
+  it reaches the threshold 0.2-1.1 m off the centreline. Writing the demo surfaced one more lesson: when turning back
+  towards the runway, **latch the turn direction**; re-deciding it every tick made an aircraft sitting exactly on the
+  centreline flip left/right forever.
 - **`keybinds.py`**: parses the game's control config from your saves folder and writes a readable list
   (`KEYBINDS.md` / `keybinds.json`). Set `WT_SAVES` if your saves are not under `~\Documents\My Games\WarThunder\Saves`.
 - **`anime_kill.py`**: plays a random voice clip when *you* get a kill, a multi-kill, a heavy hit, an assist or die,
