@@ -1,0 +1,42 @@
+/* Claude (Gece Vardiyasi) tarafindan olusturuldu - 2026-11-27 */
+:root {
+  --zemin: #141117; --kart: #1d1922; --cizgi: #2e2834; --yazi: #e9e3ec; --soluk: #9b90a3;
+  --murdum: #7d2f57; --murdum-acik: #b0517f; --tavsan: #a3192e; --yesil: #4caf7a;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--zemin); color: var(--yazi);
+  font: 13px/1.45 "Segoe UI", system-ui, sans-serif; }
+body { display: flex; flex-direction: column; }
+header { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--cizgi); }
+.baslik { font-weight: 600; letter-spacing: .3px; flex: 1; white-space: nowrap; }
+.yarasa { filter: grayscale(1) brightness(1.4); }
+.durum { display: flex; align-items: center; gap: 5px; color: var(--soluk); font-size: 11px; }
+.nokta { width: 8px; height: 8px; border-radius: 50%; background: var(--soluk); }
+.nokta.hazir { background: var(--yesil); }
+.nokta.calisiyor { background: var(--murdum-acik); animation: nabiz 1s infinite alternate; }
+.nokta.hata { background: var(--tavsan); }
+@keyframes nabiz { from { opacity: .35; } to { opacity: 1; } }
+.dugmeler { display: flex; gap: 4px; }
+button { background: var(--kart); color: var(--yazi); border: 1px solid var(--cizgi); border-radius: 6px;
+  padding: 4px 9px; font: inherit; cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--murdum-acik); }
+button:disabled { opacity: .4; cursor: default; }
+.baglam { padding: 4px 10px; font-size: 11px; color: var(--soluk); border-bottom: 1px solid var(--cizgi);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+main { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.mesaj { max-width: 92%; padding: 7px 10px; border-radius: 10px; white-space: pre-wrap; word-wrap: break-word; }
+.mesaj.sen { align-self: flex-end; background: var(--murdum); border-bottom-right-radius: 3px; }
+.mesaj.ben { align-self: flex-start; background: var(--kart); border: 1px solid var(--cizgi); border-bottom-left-radius: 3px; }
+.mesaj.sistem { align-self: center; color: var(--soluk); font-size: 11px; text-align: center; background: none; }
+.mesaj.hata { align-self: stretch; border: 1px solid var(--tavsan); background: #2a1418; }
+.arac { align-self: flex-start; font: 11px Consolas, monospace; color: var(--soluk); padding-left: 4px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.mesaj code { font-family: Consolas, monospace; background: #0e0c10; padding: 0 3px; border-radius: 3px; }
+.mesaj pre { background: #0e0c10; padding: 6px; border-radius: 6px; overflow-x: auto; white-space: pre; margin: 4px 0; }
+.mesaj a { color: var(--murdum-acik); }
+.giris-dugme { margin-top: 6px; }
+footer { display: flex; gap: 6px; padding: 8px; border-top: 1px solid var(--cizgi); }
+textarea { flex: 1; resize: none; background: var(--kart); color: var(--yazi); border: 1px solid var(--cizgi);
+  border-radius: 8px; padding: 6px 8px; font: inherit; }
+textarea:focus { outline: none; border-color: var(--murdum-acik); }
+#gonder { background: var(--murdum); border-color: var(--murdum); align-self: stretch; }

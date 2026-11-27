@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<!-- Claude (Gece Vardiyasi) tarafindan olusturuldu - 2026-11-27 -->
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Gece Vardiyasi</title>
+<link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+  <header>
+    <div class="baslik"><span class="yarasa">🦇</span> Gece Vardiyası</div>
+    <div class="durum"><span id="nokta" class="nokta"></span><span id="durumYazi">hazırlanıyor…</span></div>
+    <div class="dugmeler">
+      <button id="yeni" title="Yeni sohbet">Yeni</button>
+      <button id="durdur" title="Çalışan isteği durdur" disabled>Durdur</button>
+    </div>
+  </header>
+  <div id="baglam" class="baglam">sekans: —</div>
+  <main id="akis"></main>
+  <footer>
+    <textarea id="girdi" rows="3" placeholder="Ne yapalım? (Enter gönder, Shift+Enter yeni satır)"></textarea>
+    <button id="gonder">Gönder</button>
+  </footer>
+  <script src="js/ana.js"></script>
+</body>
+</html>
